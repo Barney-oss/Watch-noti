@@ -1,12 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item>
-        <shape android:shape="oval"><solid android:color="#111111" /></shape>
-    </item>
-    <item android:gravity="center" android:width="24dp" android:height="36dp">
-        <shape android:shape="rectangle">
-            <solid android:color="#C8F03C" />
-            <corners android:radius="8dp" />
-        </shape>
-    </item>
-</layer-list>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="48dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#111111" android:pathData="M54,0a54,54 0,1 1,0 108a54,54 0,1 1,0 -108z" />
+    <group android:scaleX="1.25" android:scaleY="1.25" android:pivotX="54" android:pivotY="54">
+    <!-- Strap -->
+    <path android:fillColor="#3A3B33" android:pathData="M45,24h18a2,2 0,0 1,2 2v10H43V26a2,2 0,0 1,2 -2zM43,72h22v10a2,2 0,0 1,-2 2H45a2,2 0,0 1,-2 -2z" />
+    <!-- Watch body -->
+    <path android:fillColor="#1E1F18" android:pathData="M54,32a22,22 0,1 1,0 44a22,22 0,1 1,0 -44z" />
+    <!-- Battery ring track -->
+    <path android:strokeColor="#34362A" android:strokeWidth="4.5" android:fillColor="#00000000"
+        android:pathData="M54,39a15,15 0,1 1,0 30a15,15 0,1 1,0 -30z" />
+    <!-- Battery level -->
+    <path android:strokeColor="#C8F03C" android:strokeWidth="4.5" android:strokeLineCap="round" android:fillColor="#00000000"
+        android:pathData="M54,39A15,15 0,1 1,42.51 63.64" />
+    <!-- Bolt -->
+    <path android:fillColor="#C8F03C" android:pathData="M56,45.5L48.5,56H53.5L52,62.5L59.5,52H54.5Z" />
+    </group>
+</vector>
