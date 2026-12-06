@@ -1,0 +1,42 @@
+name: Build apps
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build phone and watch apps
+        run: |
+          chmod +x gradlew
+          ./gradlew :phone:assembleRelease :watch:assembleRelease
+      - name: Name the files
+        run: |
+          mkdir out
+          cp phone/build/outputs/apk/release/*.apk out/WatchNoti-phone.apk
+          cp watch/build/outputs/apk/release/*.apk out/WatchNoti-watch.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WatchNoti-apps
+          path: out/
+      # A permanent download page, easy to open on a phone
+      - name: Publish release
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Watch Noti (latest build)
+          make_latest: true
+          files: out/*.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    permissions:
+      contents: write
