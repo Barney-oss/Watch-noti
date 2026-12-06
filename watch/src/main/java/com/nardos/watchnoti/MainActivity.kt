@@ -52,6 +52,9 @@ class MainActivity : Activity() {
         }
         setContentView(root)
         BatteryWorker.schedule(this)
+        if (checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) !=
+            android.content.pm.PackageManager.PERMISSION_GRANTED
+        ) requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 1)
     }
 
     override fun onResume() {

@@ -80,6 +80,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        Store(this).sendSettings()
         askWatchForUpdate()
     }
 
@@ -196,7 +197,7 @@ private fun App() {
                 Column(Modifier.weight(1f)) {
                     Text("Low battery alerts", style = base.copy(fontSize = 17.sp, fontWeight = FontWeight(700)))
                     Text(
-                        "One reminder each time it drops, until you charge it.",
+                        "On your phone and watch. One reminder each time it drops, until you charge it.",
                         style = base.copy(fontSize = 13.sp, color = c.muted),
                     )
                 }

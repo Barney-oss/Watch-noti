@@ -32,6 +32,7 @@ object BatterySync {
             // The time makes every update "new", so the phone always hears it.
             dataMap.putLong("time", System.currentTimeMillis())
         }.asPutDataRequest().setUrgent()
+        WatchAlert.check(context, reading)
         Wearable.getDataClient(context).putDataItem(request).await()
         return reading
     }
